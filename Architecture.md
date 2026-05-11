@@ -12,7 +12,7 @@ CE:  MCP Client → HTTP → FastMCP → DIRECT_TOOLS → *_direct.py → subpro
 ## Core Components
 
 ### `hexstrike.py` — Unified CLI
-Entry point with 7 subcommands: `serve`, `scan`, `tools`, `status`, `validate`, `mcp`, `ctf`. Routes tool execution through `DIRECT_ROUTES` dict (83 routes) with lazy imports.
+Entry point with 7 subcommands: `serve`, `scan`, `tools`, `status`, `validate`, `mcp`, `ctf`. Routes tool execution through `DIRECT_ROUTES` dict (129 routes) with lazy imports.
 
 ### `hexstrike_server.py` — HTTP/SSE Server
 Production server using FastMCP 3.x native HTTP transport. Registers dashboard routes (`/dashboard`, `/health`, `/ping`, `/web-dashboard`). Serves SPA from `server_static/`.
@@ -24,7 +24,7 @@ For Claude Desktop integration. Suppresses protocol log noise, applies colored f
 - `setup_mcp_server_standalone()` — wires middleware, skills, tools, resources, prompts
 - `run_security_tool()` — central executor routing through `DIRECT_TOOLS` dict
 - 162 tool definitions registered with FastMCP
-- `validate_environment` tool checking 114 binaries
+- `validate_environment` tool checking 131 tool binaries
 
 ### `tool_registry.py` — Tool Definitions
 162 tool definitions with compact JSON schemas including:
@@ -44,14 +44,14 @@ For Claude Desktop integration. Suppresses protocol log noise, applies colored f
 | `web_fuzz_direct.py` | gobuster, ffuf, feroxbuster, dirsearch, dirb, wfuzz, dotdotpwn |
 | `web_recon_direct.py` | katana, hakrawler, gau, waybackurls, httpx, wafw00f, arjun, paramspider, x8 |
 | `password_cracking_direct.py` | hydra, hashcat, john, medusa, patator, hashid |
-| `smb_enum_direct.py` | enum4linux, netexec, rpcclient, smbmap, nbtscan |
 | `exploit_framework_direct.py` | metasploit, msfvenom, searchsploit, exploit_db |
 | `web_probe_direct.py` | whatweb, commix, joomscan |
 | `vuln_intel_direct.py` | vulnx |
 | `testssl_direct.py` | testssl |
-| `wifi_direct.py` | airmon_ng, airodump_ng, aireplay_ng, aircrack_ng, hcxdumptool, wifite, mdk4 |
+| `wifi_direct.py` | airmon_ng, airodump_ng, aireplay_ng, aircrack_ng, hcxdumptool, wifite, mdk4, airbase_ng, airdecap_ng, bettercap, tcpdump, tshark |
+| `smb_enum_direct.py` | enum4linux, netexec, rpcclient, smbmap, nbtscan, evil_winrm |
 | `security_direct.py` | prowler, trivy, kube_hunter, kube_bench, checkov, terrascan |
-| `misc_direct.py` | ropgadget, ropper, one_gadget, volatility, volatility3, gdb, radare2, strings, objdump, checksec, binwalk, steghide, foremost, exiftool, mysql, sqlite, nuclei |
+| `misc_direct.py` | ropgadget, ropper, one_gadget, volatility, volatility3, gdb, radare2, strings, objdump, checksec, binwalk, steghide, foremost, exiftool, mysql, sqlite, nuclei, libc, postgresql, api_schema_analyzer, graphql_scanner, api_fuzzer, bbot, bulk_extractor, scalpel, falco, qsreplace |
 
 ## Data Flow
 

@@ -1,11 +1,11 @@
 ![HexStriKe-Ai Pulse](https://github.com/VhaTer/hexstrike-ai-community-edition/blob/419b9999b6c3213bf88200631969c124fb359b12/assets/hexstrike-pulse-logo.png)
-AI-powered penetration testing platform — 150+ security tools, real-time LLM feedback, MCP native.
+AI-powered penetration testing platform — 162+ security tools, real-time LLM feedback, MCP native.
 
 Connect any AI agent (Claude, GPT, Copilot, OpenCode) to a full offensive security arsenal. Every tool execution streams live progress directly into your AI conversation — the AI sees what's happening, suggests next steps, and asks for confirmation before running destructive actions.
 
 ## Features
 
-- **150+ security tools** — recon, web, network, WiFi, Active Directory, cloud, binary analysis, forensics
+- **162+ security tools** — recon, web, network, WiFi, Active Directory, cloud, binary analysis, forensics
 - **Real-time streaming** — scan progress, results, and intelligent suggestions flow directly to the LLM as they happen
 - **Intelligent attack planning** — `plan_attack()` analyzes a target and generates an ordered attack chain with tool selection and success probabilities
 - **Smart parameter tuning** — WAF detected → stealth mode applied automatically, WordPress detected → relevant extensions injected
@@ -34,6 +34,6 @@ python3 hexstrike.py scan nmap scanme.nmap.org
 | [[Home]] | This page — overview and quick links |
 | [[Setup Guide]] | Installation, dependencies, environment setup |
 | [[CLI Usage]] | Complete CLI reference for all 7 subcommands |
-| [[Tools Reference]] | Parameter reference for all 83+ tools |
+| [[Tools Reference]] | Parameter reference for all 131 tools |
 | [[Architecture]] | System architecture and module overview |
 | [[CTF Workflows]] | CTF challenge workflow categories and steps |

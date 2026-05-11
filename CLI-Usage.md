@@ -20,7 +20,7 @@ Dashboard at `http://<host>:<port>/dashboard`, health at `/health`, MCP endpoint
 
 ## 2. `scan` — Run Tools Directly (No Server Required)
 
-Execute any of 83+ security tools in a single command:
+Execute any of 131 security tools in a single command:
 
 ```bash
 python3 hexstrike.py scan <tool> <target> [-p key=val ...]
@@ -56,6 +56,21 @@ python3 hexstrike.py scan hashcat hashes.txt -p hash_type=0 -p wordlist=/usr/sha
 python3 hexstrike.py scan amass example.com -p mode=passive
 python3 hexstrike.py scan subfinder example.com -p all_sources=true
 ```
+
+### Output Options
+
+```bash
+# Print results as JSON (suppresses ANSI progress output)
+python3 hexstrike.py scan --json nmap scanme.nmap.org
+
+# Write results to a file
+python3 hexstrike.py scan -o results.txt nmap scanme.nmap.org -p ports=80,443
+
+# JSON output to file
+python3 hexstrike.py scan --json -o scan-results.json nuclei http://scanme.nmap.org
+```
+
+The `--json` flag suppresses the executor's ANSI progress output and prints clean JSON to stdout. The `-o FILE` flag writes raw output to the specified file. Can be combined for JSON-serialized results saved to disk.
 
 ### Tool Auto-Suggest
 

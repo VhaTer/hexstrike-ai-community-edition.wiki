@@ -1,6 +1,6 @@
 # Tools Reference
 
-Complete parameter reference for all 83+ tools available through `hexstrike.py scan`.
+Complete parameter reference for all 131 tools available through `hexstrike.py scan`.
 
 ## Network Reconnaissance
 
@@ -534,3 +534,123 @@ Complete parameter reference for all 83+ tools available through `hexstrike.py s
 | `target` | ✅ | — | Target IP/hostname |
 | `objective` | | `comprehensive` | Objective type |
 | `max_tools` | | `5` | Max tools to use |
+
+---
+
+## New in v0.7.5
+
+Tools added or aliased in v0.7.5, bringing total from 83 to 131.
+
+## API Security
+
+### api_schema_analyzer — API schema extraction and analysis
+| Param | Required | Default | Description |
+|-------|----------|---------|-------------|
+| `url` | ✅ | — | API base URL |
+| `methods` | | `GET,POST,PUT,DELETE,PATCH` | HTTP methods to probe |
+| `headers` | | `{}` | Custom headers (JSON dict) |
+| `additional_args` | | `""` | Extra flags |
+
+### graphql_scanner — GraphQL endpoint vulnerability scanner
+| Param | Required | Default | Description |
+|-------|----------|---------|-------------|
+| `url` | ✅ | — | GraphQL endpoint URL |
+| `additional_args` | | `""` | Extra flags |
+
+### api_fuzzer — API endpoint fuzzing
+| Param | Required | Default | Description |
+|-------|----------|---------|-------------|
+| `url` | ✅ | — | API base URL |
+| `wordlist` | | `""` | Custom wordlist |
+| `methods` | | `GET,POST` | HTTP methods to test |
+| `additional_args` | | `""` | Extra flags |
+
+## Database Assessment
+
+### postgresql — PostgreSQL security assessment
+| Param | Required | Default | Description |
+|-------|----------|---------|-------------|
+| `target` | ✅ | — | Target IP/hostname |
+| `port` | | `5432` | PostgreSQL port |
+| `username` | | `""` | Username |
+| `password` | | `""` | Password |
+| `database` | | `""` | Database name |
+| `query` | | `""` | SQL query to execute |
+| `additional_args` | | `""` | Extra flags |
+
+## Network Packet Analysis
+
+### tcpdump — Packet capture and analysis
+| Param | Required | Default | Description |
+|-------|----------|---------|-------------|
+| `interface` | ✅ | — | Network interface |
+| `filter` | | `""` | BPF filter expression |
+| `count` | | `0` | Packet count (0=unlimited) |
+| `output_file` | | `""` | Output PCAP path |
+| `additional_args` | | `""` | Extra flags |
+
+### tshark — Wireshark CLI packet analyzer
+| Param | Required | Default | Description |
+|-------|----------|---------|-------------|
+| `interface` | | `""` | Capture interface |
+| `input_file` | | `""` | PCAP file to analyze |
+| `display_filter` | | `""` | Display filter |
+| `fields` | | `""` | Field extraction |
+| `additional_args` | | `""` | Extra flags |
+
+## OSINT & Reconnaissance
+
+### bbot — OSINT automation
+| Param | Required | Default | Description |
+|-------|----------|---------|-------------|
+| `target` | ✅ | — | Target domain/IP |
+| `modules` | | `""` | Module list |
+| `output_dir` | | `""` | Output directory |
+| `additional_args` | | `""` | Extra flags |
+
+## Binary Analysis & Reverse Engineering
+
+### libc — libc database lookup
+| Param | Required | Default | Description |
+|-------|----------|---------|-------------|
+| `symbol` | | `""` | Symbol name to look up |
+| `function` | | `""` | Function name |
+| `address` | | `""` | Known address |
+| `build_id` | | `""` | Build ID |
+| `additional_args` | | `""` | Extra flags |
+
+## Forensics
+
+### bulk_extractor — Digital forensic media analysis
+| Param | Required | Default | Description |
+|-------|----------|---------|-------------|
+| `image_file` | ✅ | — | Disk image path |
+| `output_dir` | | `/tmp/bulk_extractor` | Output directory |
+| `additional_args` | | `""` | Extra flags |
+
+### scalpel — File carving and data recovery
+| Param | Required | Default | Description |
+|-------|----------|---------|-------------|
+| `image_file` | ✅ | — | Disk image path |
+| `output_dir` | | `/tmp/scalpel` | Output directory |
+| `config` | | `""` | Config file |
+| `additional_args` | | `""` | Extra flags |
+
+## Container Security
+
+### falco — Container runtime threat detection
+| Param | Required | Default | Description |
+|-------|----------|---------|-------------|
+| `rule` | | `""` | Specific rule |
+| `output_format` | | `json` | Output format |
+| `additional_args` | | `""` | Extra flags |
+
+## Web Fuzzing & Discovery
+
+### qsreplace — Query string parameter replacement
+| Param | Required | Default | Description |
+|-------|----------|---------|-------------|
+| `urls` | ✅ | — | URLs or file with URLs |
+| `search` | | `""` | Search pattern |
+| `replace` | | `""` | Replacement value |
+| `additional_args` | | `""` | Extra flags |
