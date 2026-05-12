@@ -12,7 +12,7 @@ CE:  MCP Client → HTTP → FastMCP → DIRECT_TOOLS → *_direct.py → subpro
 ## Core Components
 
 ### `hexstrike.py` — Unified CLI
-Entry point with 7 subcommands: `serve`, `scan`, `tools`, `status`, `validate`, `mcp`, `ctf`. Routes tool execution through `DIRECT_ROUTES` dict (129 routes) with lazy imports.
+Entry point with 7 subcommands: `serve`, `scan`, `tools`, `status`, `validate`, `mcp`, `ctf`. Routes tool execution through `DIRECT_ROUTES` dict (128 routes) with lazy imports.
 
 ### `hexstrike_server.py` — HTTP/SSE Server
 Production server using FastMCP 3.x native HTTP transport. Registers dashboard routes (`/dashboard`, `/health`, `/ping`, `/web-dashboard`). Serves SPA from `server_static/`.
@@ -22,7 +22,7 @@ For Claude Desktop integration. Suppresses protocol log noise, applies colored f
 
 ### `mcp_core/server_setup.py` — Central Wiring
 - `setup_mcp_server_standalone()` — wires middleware, skills, tools, resources, prompts
-- `run_security_tool()` — central executor routing through `DIRECT_TOOLS` dict
+- `run_security_tool()` — central executor routing through `DIRECT_TOOLS` dict (130 entries)
 - 162 tool definitions registered with FastMCP
 - `validate_environment` tool checking 131 tool binaries
 
@@ -51,7 +51,7 @@ For Claude Desktop integration. Suppresses protocol log noise, applies colored f
 | `wifi_direct.py` | airmon_ng, airodump_ng, aireplay_ng, aircrack_ng, hcxdumptool, wifite, mdk4, airbase_ng, airdecap_ng, bettercap, tcpdump, tshark |
 | `smb_enum_direct.py` | enum4linux, netexec, rpcclient, smbmap, nbtscan, evil_winrm |
 | `security_direct.py` | prowler, trivy, kube_hunter, kube_bench, checkov, terrascan |
-| `misc_direct.py` | ropgadget, ropper, one_gadget, volatility, volatility3, gdb, radare2, strings, objdump, checksec, binwalk, steghide, foremost, exiftool, mysql, sqlite, nuclei, libc, postgresql, api_schema_analyzer, graphql_scanner, api_fuzzer, bbot, bulk_extractor, scalpel, falco, qsreplace |
+| `misc_direct.py` | nuclei, testssl, ropgadget, ropper, one_gadget, volatility, volatility3, gdb, radare2, strings, objdump, checksec, binwalk, steghide, foremost, exiftool, mysql, sqlite, libc, api_schema_analyzer, graphql_scanner, api_fuzzer, bbot, bulk_extractor, scalpel, falco, qsreplace |
 
 ## Data Flow
 

@@ -1,6 +1,6 @@
 ![HexStriKe-Ai Pulse](https://github.com/VhaTer/hexstrike-ai-community-edition/blob/main/assets/hexstrike-pulse-logo.png)
 
-AI-powered penetration testing platform — 160+ security tools, real-time LLM feedback, MCP native.
+AI-powered penetration testing platform — 162+ security tools, real-time LLM feedback, MCP native. 92% test coverage (5704 stmts), 1900+ tests.
 
 Connect any AI agent (Claude, GPT, Copilot, OpenCode) to a full offensive security arsenal. Every tool execution streams live progress directly into your AI conversation — the AI sees what's happening, suggests next steps, and asks for confirmation before running destructive actions.
 
