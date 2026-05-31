@@ -116,3 +116,4 @@ python3 hexstrike.py scan nmap scanme.nmap.org
 | [[Architecture]] | System architecture and module overview |
 | [[API Docs]] | MCP tool architecture and entrypoints reference |
 | [[CTF Workflows]] | CTF challenge workflow categories and steps |
+| [[Tool Validation Report]] | Real-world toolchain validation against web application lab |
